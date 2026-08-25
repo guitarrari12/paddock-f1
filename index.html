@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADDOCK // Fim de Semana de Corrida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#0A0B0D;
+    --asphalt-2:#151719;
+    --asphalt-3:#1E2124;
+    --chalk:#EDEAE2;
+    --chalk-dim:#8B8D8F;
+    --purple:#B14CFF;
+    --green:#17D089;
+    --amber:#FFB300;
+    --red:#FF3B30;
+    --line:rgba(237,234,226,0.10);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--asphalt);
+    color:var(--chalk);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 64px);
+  }
+  h1,h2,h3,.display{
+    font-family:'Barlow Condensed', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:700;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,11,13,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Barlow Condensed'; font-weight:800; font-size:20px; letter-spacing:0.04em;
+  }
+  .logo-mark{
+    width:22px; height:22px; border-radius:2px;
+    background:linear-gradient(135deg, var(--red), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    transform:skewX(-8deg);
+  }
+  .navlinks{display:flex; gap:28px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;}
+  .navlinks a{text-decoration:none; color:var(--chalk-dim); transition:color .2s;}
+  .navlinks a:hover{color:var(--chalk);}
+  @media(max-width:700px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, transparent 60%, var(--asphalt) 100%),
+      radial-gradient(circle at 85% 15%, rgba(177,76,255,0.14), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(23,208,137,0.10), transparent 40%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.12em;
+    color:var(--amber); text-transform:uppercase; margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .hero h1{
+    font-size:clamp(48px, 9vw, 100px);
+    line-height:0.92;
+    position:relative;
+  }
+  .hero h1 span{color:var(--chalk-dim);}
+  .hero-sub{
+    margin-top:16px; color:var(--chalk-dim); font-size:16px; max-width:520px;
+  }
+  .hero-meta{
+    margin-top:36px; display:flex; flex-wrap:wrap; gap:40px;
+  }
+  .hero-meta .item .k{font-family:'JetBrains Mono'; font-size:11px; letter-spacing:0.1em; color:var(--chalk-dim); text-transform:uppercase; margin-bottom:4px;}
+  .hero-meta .item .v{font-family:'Barlow Condensed'; font-weight:700; font-size:22px;}
+
+  /* Countdown + session strip */
+  .countdown-box{
+    margin-top:40px;
+    background:var(--asphalt-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px 24px;
+    position:relative;
+  }
+  .countdown-label{font-family:'JetBrains Mono'; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:12px;}
+  .countdown-nums{display:flex; gap:28px;}
+  .cnum{font-family:'JetBrains Mono'; font-weight:700; font-size:clamp(28px,5vw,42px); line-height:1;}
+  .cnum small{display:block; font-family:'JetBrains Mono'; font-weight:500; font-size:10px; color:var(--chalk-dim); letter-spacing:0.1em; margin-top:6px;}
+
+  .session-strip{
+    margin-top:24px; display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line);
+  }
+  .session-strip .s{
+    padding:14px 8px 0; text-align:center; border-right:1px solid var(--line);
+  }
+  .session-strip .s:last-child{border-right:none;}
+  .session-strip .s.next{background:rgba(177,76,255,0.08);}
+  .session-strip .s .name{font-family:'JetBrains Mono'; font-size:10px; letter-spacing:0.1em; color:var(--chalk-dim); text-transform:uppercase;}
+  .session-strip .s.next .name{color:var(--purple);}
+  .session-strip .s .day{font-family:'Barlow Condensed'; font-weight:700; font-size:15px; margin-top:4px;}
+  .session-strip .s .time{font-family:'JetBrains Mono'; font-size:13px; color:var(--chalk); margin-top:2px; padding-bottom:12px;}
+
+  /* SECTION generic */
+  section{padding:72px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:36px;}
+  .sec-head .num{font-family:'JetBrains Mono'; color:var(--chalk-dim); font-size:13px;}
+  .sec-head h2{font-size:clamp(30px,5vw,44px);}
+  .sec-head .rule{flex:1; height:1px; background:var(--line);}
+
+  /* CIRCUIT */
+  .circuit-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;}
+  @media(max-width:820px){.circuit-grid{grid-template-columns:1fr;}}
+  .track-card{
+    background:var(--asphalt-2); border:1px solid var(--line); border-radius:4px; padding:28px;
+  }
+  .track-card svg{width:100%; height:auto; display:block;}
+  .stat-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .stat{background:var(--asphalt-2); padding:20px;}
+  .stat .k{font-family:'JetBrains Mono'; font-size:11px; color:var(--chalk-dim); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px;}
+  .stat .v{font-family:'JetBrains Mono'; font-weight:700; font-size:26px;}
+  .stat .v small{font-size:14px; color:var(--chalk-dim); font-weight:500;}
+
+  /* WEATHER */
+  .weather-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media(max-width:760px){.weather-grid{grid-template-columns:1fr;}}
+  .wcard{
+    background:var(--asphalt-2); border:1px solid var(--line); border-radius:4px; padding:24px;
+    position:relative; overflow:hidden;
+  }
+  .wcard .wday{font-family:'JetBrains Mono'; font-size:12px; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase;}
+  .wcard .wdate{font-size:13px; color:var(--chalk-dim); margin-top:2px;}
+  .wcard .wicon{margin:18px 0 10px; font-size:40px; line-height:1;}
+  .wcard .wtemp{font-family:'JetBrains Mono'; font-weight:700; font-size:34px;}
+  .wcard .wtemp .lo{color:var(--chalk-dim); font-size:18px; font-weight:500;}
+  .wcard .wdesc{margin-top:6px; font-size:14px; color:var(--chalk-dim);}
+  .wcard .wrow{display:flex; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-family:'JetBrains Mono'; font-size:12px; color:var(--chalk-dim);}
+  .wnote{margin-top:18px; font-size:13px; color:var(--chalk-dim);}
+  .skeleton{opacity:0.4;}
+
+  /* TIMING TOWER */
+  .tower{
+    background:var(--asphalt-2); border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  }
+  .tower-head{
+    display:grid; grid-template-columns:44px 1fr 90px 90px;
+    padding:12px 20px; font-family:'JetBrains Mono'; font-size:11px; color:var(--chalk-dim);
+    text-transform:uppercase; letter-spacing:0.08em; border-bottom:1px solid var(--line);
+  }
+  .row{
+    display:grid; grid-template-columns:44px 1fr 90px 90px;
+    align-items:center; padding:13px 20px;
+    border-bottom:1px solid var(--line);
+    border-left:3px solid transparent;
+    transition:background .15s;
+  }
+  .row:last-child{border-bottom:none;}
+  .row:hover{background:rgba(255,255,255,0.02);}
+  .row .pos{font-family:'JetBrains Mono'; font-weight:700; color:var(--chalk-dim);}
+  .row.p1 .pos{color:var(--amber);}
+  .driver{display:flex; flex-direction:column;}
+  .driver .name{font-family:'Barlow Condensed'; font-weight:700; font-size:17px; letter-spacing:0.01em;}
+  .driver .team{font-family:'JetBrains Mono'; font-size:11px; color:var(--chalk-dim); margin-top:1px;}
+  .badge{font-family:'JetBrains Mono'; font-size:11px; text-align:right; color:var(--chalk-dim);}
+  .badge.purple{color:var(--purple);}
+  .badge.green{color:var(--green);}
+
+  .subhead-row{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:8px;
+  }
+  .subhead-row h3{font-size:22px;}
+  .tag{font-family:'JetBrains Mono'; font-size:11px; color:var(--chalk-dim); border:1px solid var(--line); padding:4px 10px; border-radius:20px;}
+
+  .quali-strip{display:flex; gap:16px; margin-bottom:40px; flex-wrap:wrap;}
+  .qcard{flex:1; min-width:160px; background:var(--asphalt-2); border:1px solid var(--line); border-radius:4px; padding:18px;}
+  .qcard .qpos{font-family:'JetBrains Mono'; color:var(--chalk-dim); font-size:12px;}
+  .qcard .qname{font-family:'Barlow Condensed'; font-weight:700; font-size:20px; margin-top:6px;}
+  .qcard .qtime{font-family:'JetBrains Mono'; font-size:15px; margin-top:8px; color:var(--purple);}
+  .qcard.first{border-color:rgba(177,76,255,0.4);}
+
+  /* RACE CONTROL LOG - signature element */
+  .rc-log{margin-top:44px;}
+  .rc-item{
+    display:grid; grid-template-columns:70px 90px 1fr;
+    gap:16px; padding:14px 0; border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .rc-item:last-child{border-bottom:none;}
+  .rc-lap{font-family:'JetBrains Mono'; font-size:12px; color:var(--chalk-dim);}
+  .rc-flag{
+    font-family:'JetBrains Mono'; font-size:10px; font-weight:700; letter-spacing:0.06em;
+    text-transform:uppercase; padding:4px 8px; border-radius:2px; text-align:center; height:fit-content;
+  }
+  .rc-flag.red{background:rgba(255,59,48,0.15); color:var(--red); border:1px solid rgba(255,59,48,0.4);}
+  .rc-flag.green{background:rgba(23,208,137,0.15); color:var(--green); border:1px solid rgba(23,208,137,0.4);}
+  .rc-flag.yellow{background:rgba(255,179,0,0.15); color:var(--amber); border:1px solid rgba(255,179,0,0.4);}
+  .rc-text{font-size:14px; color:var(--chalk); line-height:1.5;}
+  .rc-text .sub{display:block; color:var(--chalk-dim); font-size:13px; margin-top:2px;}
+
+  /* CALENDAR */
+  .cal-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  }
+  .cal-card{
+    background:var(--asphalt-2); padding:20px; position:relative;
+  }
+  .cal-card.done{opacity:0.4;}
+  .cal-card.active{background:rgba(177,76,255,0.08);}
+  .cal-card .cal-round{font-family:'JetBrains Mono'; font-size:11px; color:var(--chalk-dim); letter-spacing:0.08em;}
+  .cal-card .cal-flag{font-size:22px; margin:10px 0 8px;}
+  .cal-card .cal-name{font-family:'Barlow Condensed'; font-weight:700; font-size:19px; line-height:1.1;}
+  .cal-card .cal-circuit{font-size:12px; color:var(--chalk-dim); margin-top:4px;}
+  .cal-card .cal-date{font-family:'JetBrains Mono'; font-size:12px; color:var(--chalk); margin-top:12px;}
+  .cal-card .cal-sprint{
+    position:absolute; top:18px; right:18px;
+    font-family:'JetBrains Mono'; font-size:9px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--amber); border:1px solid rgba(255,179,0,0.4); background:rgba(255,179,0,0.1);
+    padding:3px 7px; border-radius:20px;
+  }
+  .cal-card.active .cal-round{color:var(--purple);}
+
+  /* STANDINGS */
+  .std-table{
+    background:var(--asphalt-2); border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  }
+  .std-head{
+    display:grid; grid-template-columns:36px 1fr 130px 70px 70px;
+    padding:12px 20px; font-family:'JetBrains Mono'; font-size:11px; color:var(--chalk-dim);
+    text-transform:uppercase; letter-spacing:0.08em; border-bottom:1px solid var(--line);
+  }
+  .std-row{
+    display:grid; grid-template-columns:36px 1fr 130px 70px 70px;
+    align-items:center; padding:11px 20px;
+    border-bottom:1px solid var(--line);
+    border-left:3px solid transparent;
+  }
+  .std-row:last-child{border-bottom:none;}
+  .std-row .pos{font-family:'JetBrains Mono'; font-weight:700; color:var(--chalk-dim); font-size:13px;}
+  .std-row.leader .pos{color:var(--amber);}
+  .std-driver{font-family:'Barlow Condensed'; font-weight:700; font-size:16px;}
+  .std-team{font-family:'JetBrains Mono'; font-size:11px; color:var(--chalk-dim);}
+  .std-pts{font-family:'JetBrains Mono'; font-weight:700; font-size:15px; text-align:right;}
+  .std-gap{font-family:'JetBrains Mono'; font-size:12px; color:var(--chalk-dim); text-align:right;}
+  @media(max-width:640px){
+    .std-head, .std-row{grid-template-columns:30px 1fr 60px 60px;}
+    .std-team{display:none;}
+  }
+  .std-cols{display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;}
+  @media(max-width:900px){.std-cols{grid-template-columns:1fr;}}
+
+  footer{
+    border-top:1px solid var(--line); padding:36px 0; margin-top:20px;
+  }
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--chalk-dim);}
+  footer a{text-decoration:underline;}
+
+  ::selection{background:var(--purple); color:#0A0B0D;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-mark"></span>PADDOCK</div>
+    <div class="navlinks">
+      <a href="#weekend">Fim de Semana</a>
+      <a href="#circuito">Circuito</a>
+      <a href="#clima">Clima</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#cronometragem">Cronometragem</a>
+      <a href="#campeonato">Campeonato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="weekend">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>13ª Etapa · Temporada 2026</div>
+    <h1>GP DA <span>ITÁLIA</span><br>MONZA</h1>
+    <p class="hero-sub">O "Templo da Velocidade" recebe o grid entre 4 e 6 de setembro. Depois da despedida de Zandvoort, a F1 volta às retas mais rápidas do calendário.</p>
+
+    <div class="hero-meta">
+      <div class="item"><div class="k">Datas</div><div class="v">04–06 SET 2026</div></div>
+      <div class="item"><div class="k">Circuito</div><div class="v">Autodromo di Monza</div></div>
+      <div class="item"><div class="k">Fuso exibido</div><div class="v">Horário de Brasília</div></div>
+    </div>
+
+    <div class="countdown-box">
+      <div class="countdown-label">Contagem para o próximo turno na pista</div>
+      <div class="countdown-nums mono" id="countdown">
+        <div class="cnum">--<small>dias</small></div>
+        <div class="cnum">--<small>horas</small></div>
+        <div class="cnum">--<small>min</small></div>
+        <div class="cnum">--<small>seg</small></div>
+      </div>
+
+      <div class="session-strip" id="sessionStrip">
+        <div class="s" data-dt="2026-09-04T07:30:00-03:00"><div class="name">TL1</div><div class="day">Sex</div><div class="time">07:30</div></div>
+        <div class="s" data-dt="2026-09-04T11:00:00-03:00"><div class="name">TL2</div><div class="day">Sex</div><div class="time">11:00</div></div>
+        <div class="s" data-dt="2026-09-05T07:30:00-03:00"><div class="name">TL3</div><div class="day">Sáb</div><div class="time">07:30</div></div>
+        <div class="s" data-dt="2026-09-05T11:00:00-03:00"><div class="name">Classificação</div><div class="day">Sáb</div><div class="time">11:00</div></div>
+        <div class="s" data-dt="2026-09-06T10:00:00-03:00"><div class="name">Corrida</div><div class="day">Dom</div><div class="time">10:00</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="circuito">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>O Circuito</h2><div class="rule"></div></div>
+    <div class="circuit-grid">
+      <div class="track-card">
+        <svg viewBox="0 0 480 300" fill="none">
+          <path d="M60 220 C40 190 40 160 70 150 L 140 130 C 100 110 90 90 110 70 C 130 50 170 55 180 80 L 210 140 C 220 165 250 170 265 145 L 300 85 C 310 65 340 60 355 80 C 375 105 360 135 335 140 L 300 148 C 340 155 400 150 415 185 C 428 215 400 240 365 235 L 250 218 C 220 213 200 225 190 245 C 178 268 145 268 130 248 L 100 210 C 90 198 72 205 60 220 Z"
+            stroke="#EDEAE2" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="60" cy="220" r="5" fill="#B14CFF"/>
+          <text x="30" y="245" fill="#8B8D8F" font-family="JetBrains Mono" font-size="11">LARGADA</text>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Extensão</div><div class="v">5.793<small> km</small></div></div>
+          <div class="stat"><div class="k">Voltas</div><div class="v">53</div></div>
+          <div class="stat"><div class="k">Distância total</div><div class="v">306.7<small> km</small></div></div>
+          <div class="stat"><div class="k">Curvas</div><div class="v">11</div></div>
+          <div class="stat"><div class="k">Recorde da volta</div><div class="v">1:20.901<small> Norris '25</small></div></div>
+          <div class="stat"><div class="k">Pole 2025</div><div class="v">1:18.792<small> Verstappen</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clima">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Previsão do Tempo</h2><div class="rule"></div></div>
+
+    <div class="weather-grid" id="weatherGrid">
+      <div class="wcard skeleton"><div class="wday">Sexta</div><div class="wdate">04 set</div><div class="wicon">···</div><div class="wtemp">--°</div></div>
+      <div class="wcard skeleton"><div class="wday">Sábado</div><div class="wdate">05 set</div><div class="wicon">···</div><div class="wtemp">--°</div></div>
+      <div class="wcard skeleton"><div class="wday">Domingo</div><div class="wdate">06 set</div><div class="wicon">···</div><div class="wtemp">--°</div></div>
+    </div>
+    <p class="wnote" id="weatherNote">Buscando previsão ao vivo para Monza, Itália...</p>
+  </div>
+</section>
+
+<section id="calendario">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Etapas Restantes</h2><div class="rule"></div></div>
+    <div class="cal-grid">
+      <div class="cal-card done">
+        <div class="cal-round">RODADA 12</div>
+        <div class="cal-flag">🇳🇱</div>
+        <div class="cal-name">GP da Holanda</div>
+        <div class="cal-circuit">Zandvoort</div>
+        <div class="cal-date">21–23 AGO · Disputado</div>
+      </div>
+      <div class="cal-card active">
+        <div class="cal-round">RODADA 13 · PRÓXIMA</div>
+        <div class="cal-flag">🇮🇹</div>
+        <div class="cal-name">GP da Itália</div>
+        <div class="cal-circuit">Monza</div>
+        <div class="cal-date">04–06 SET</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 14</div>
+        <div class="cal-flag">🇪🇸</div>
+        <div class="cal-name">GP da Espanha</div>
+        <div class="cal-circuit">Madrid (rua)</div>
+        <div class="cal-date">11–13 SET</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 15</div>
+        <div class="cal-flag">🇦🇿</div>
+        <div class="cal-name">GP do Azerbaijão</div>
+        <div class="cal-circuit">Baku</div>
+        <div class="cal-date">25–27 SET</div>
+      </div>
+      <div class="cal-card">
+        <span class="cal-sprint">Sprint</span>
+        <div class="cal-round">RODADA 16</div>
+        <div class="cal-flag">🇸🇬</div>
+        <div class="cal-name">GP de Singapura</div>
+        <div class="cal-circuit">Marina Bay</div>
+        <div class="cal-date">09–11 OUT</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 17</div>
+        <div class="cal-flag">🇺🇸</div>
+        <div class="cal-name">GP dos EUA</div>
+        <div class="cal-circuit">Austin (COTA)</div>
+        <div class="cal-date">23–25 OUT</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 18</div>
+        <div class="cal-flag">🇲🇽</div>
+        <div class="cal-name">GP do México</div>
+        <div class="cal-circuit">Cidade do México</div>
+        <div class="cal-date">30 OUT–01 NOV</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 19</div>
+        <div class="cal-flag">🇧🇷</div>
+        <div class="cal-name">GP do Brasil</div>
+        <div class="cal-circuit">Interlagos</div>
+        <div class="cal-date">06–08 NOV</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 20</div>
+        <div class="cal-flag">🇺🇸</div>
+        <div class="cal-name">GP de Las Vegas</div>
+        <div class="cal-circuit">Las Vegas Strip</div>
+        <div class="cal-date">19–21 NOV</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 21</div>
+        <div class="cal-flag">🇶🇦</div>
+        <div class="cal-name">GP do Catar</div>
+        <div class="cal-circuit">Lusail</div>
+        <div class="cal-date">27–29 NOV</div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-round">RODADA 22 · FINAL</div>
+        <div class="cal-flag">🇦🇪</div>
+        <div class="cal-name">GP de Abu Dhabi</div>
+        <div class="cal-circuit">Yas Marina</div>
+        <div class="cal-date">04–06 DEZ</div>
+      </div>
+    </div>
+    <p class="wnote">Temporada com 22 corridas disputadas em 2026 (as etapas do Bahrein e da Arábia Saudita foram remanejadas no início do ano por conta de tensões no Oriente Médio).</p>
+  </div>
+</section>
+
+<section id="cronometragem">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Cronometragem</h2><div class="rule"></div></div>
+
+    <div class="subhead-row">
+      <h3>Classificação — GP da Holanda <span style="color:var(--chalk-dim); font-weight:500;">· Zandvoort, 22/08</span></h3>
+      <span class="tag">Último fim de semana disputado</span>
+    </div>
+    <div class="quali-strip">
+      <div class="qcard first">
+        <div class="qpos">POLE</div>
+        <div class="qname">L. Norris</div>
+        <div class="qtime">1:11.344</div>
+      </div>
+      <div class="qcard">
+        <div class="qpos">P2</div>
+        <div class="qname">G. Russell</div>
+        <div class="qtime">McLaren superado por pouco</div>
+      </div>
+      <div class="qcard">
+        <div class="qpos">P3</div>
+        <div class="qname">K. Antonelli</div>
+        <div class="qtime">Mercedes na 1ª fila</div>
+      </div>
+    </div>
+
+    <div class="subhead-row">
+      <h3>Resultado da Corrida</h3>
+      <span class="tag">Domingo, 23/08 · 72 voltas</span>
+    </div>
+    <div class="tower">
+      <div class="tower-head"><span>POS</span><span>PILOTO</span><span>EQUIPE</span><span style="text-align:right;">STATUS</span></div>
+      <div class="row p1"><span class="pos">1</span><div class="driver"><span class="name">Lando Norris</span></div><span class="badge">McLaren</span><span class="badge purple">Vencedor</span></div>
+      <div class="row"><span class="pos">2</span><div class="driver"><span class="name">Kimi Antonelli</span></div><span class="badge">Mercedes</span><span class="badge">Pódio</span></div>
+      <div class="row"><span class="pos">3</span><div class="driver"><span class="name">George Russell</span></div><span class="badge">Mercedes</span><span class="badge">Pódio</span></div>
+      <div class="row"><span class="pos">4</span><div class="driver"><span class="name">Lewis Hamilton</span></div><span class="badge">Ferrari</span><span class="badge"></span></div>
+      <div class="row"><span class="pos">5</span><div class="driver"><span class="name">Charles Leclerc</span></div><span class="badge">Ferrari</span><span class="badge"></span></div>
+      <div class="row"><span class="pos">6</span><div class="driver"><span class="name">Oscar Piastri</span></div><span class="badge">McLaren</span><span class="badge"></span></div>
+      <div class="row"><span class="pos">7</span><div class="driver"><span class="name">Liam Lawson</span></div><span class="badge">Racing Bulls</span><span class="badge"></span></div>
+      <div class="row"><span class="pos">8</span><div class="driver"><span class="name">Nico Hülkenberg</span></div><span class="badge">Audi</span><span class="badge"></span></div>
+      <div class="row"><span class="pos">9</span><div class="driver"><span class="name">Fernando Alonso</span></div><span class="badge">Aston Martin</span><span class="badge"></span></div>
+      <div class="row"><span class="pos">10</span><div class="driver"><span class="name">Pierre Gasly</span></div><span class="badge">Alpine</span><span class="badge">Pontos</span></div>
+    </div>
+
+    <div class="rc-log">
+      <div class="subhead-row"><h3>Direção de Prova</h3></div>
+      <div class="rc-item">
+        <span class="rc-lap">V1</span>
+        <span class="rc-flag green">LARGADA</span>
+        <span class="rc-text">Norris mantém a liderança na largada. Antonelli, Russell, Leclerc e Piastri fecham o Top 5.</span>
+      </div>
+      <div class="rc-item">
+        <span class="rc-lap">V2</span>
+        <span class="rc-flag red">BANDEIRA VERMELHA</span>
+        <span class="rc-text">Max Verstappen roda na parte molhada da pista e bate. Corrida interrompida.<span class="sub">Relargada acontece cerca de 30 minutos depois</span></span>
+      </div>
+      <div class="rc-item">
+        <span class="rc-lap">RE</span>
+        <span class="rc-flag yellow">RELARGADA</span>
+        <span class="rc-text">Antonelli assume a ponta na saída, com Norris, Piastri, Russell e Leclerc logo atrás.</span>
+      </div>
+      <div class="rc-item">
+        <span class="rc-lap">V72</span>
+        <span class="rc-flag green">BANDEIRA QUADRICULADA</span>
+        <span class="rc-text">Norris vence em Zandvoort na despedida do circuito do calendário. Antonelli e Russell completam o pódio.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="campeonato">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Campeonato</h2><div class="rule"></div></div>
+    <p class="wnote" style="margin-bottom:28px;">Classificação após a 12ª etapa (GP da Holanda, 23/08/2026).</p>
+
+    <div class="std-cols">
+      <div>
+        <div class="subhead-row"><h3>Pilotos</h3><span class="tag">23 inscritos</span></div>
+        <div class="std-table">
+          <div class="std-head"><span>POS</span><span>PILOTO</span><span>EQUIPE</span><span style="text-align:right;">PTS</span><span style="text-align:right;">GAP</span></div>
+          <div class="std-row leader" style="border-left-color:#00D7B6;"><span class="pos">1</span><span class="std-driver">Kimi Antonelli</span><span class="std-team">Mercedes</span><span class="std-pts">242</span><span class="std-gap">—</span></div>
+          <div class="std-row" style="border-left-color:#00D7B6;"><span class="pos">2</span><span class="std-driver">George Russell</span><span class="std-team">Mercedes</span><span class="std-pts">183</span><span class="std-gap">−59</span></div>
+          <div class="std-row" style="border-left-color:#E8002D;"><span class="pos">3</span><span class="std-driver">Lewis Hamilton</span><span class="std-team">Ferrari</span><span class="std-pts">183</span><span class="std-gap">−59</span></div>
+          <div class="std-row" style="border-left-color:#FF8000;"><span class="pos">4</span><span class="std-driver">Lando Norris</span><span class="std-team">McLaren</span><span class="std-pts">159</span><span class="std-gap">−83</span></div>
+          <div class="std-row" style="border-left-color:#E8002D;"><span class="pos">5</span><span class="std-driver">Charles Leclerc</span><span class="std-team">Ferrari</span><span class="std-pts">155</span><span class="std-gap">−87</span></div>
+          <div class="std-row" style="border-left-color:#1E5BC6;"><span class="pos">6</span><span class="std-driver">Max Verstappen</span><span class="std-team">Red Bull</span><span class="std-pts">112</span><span class="std-gap">−130</span></div>
+          <div class="std-row" style="border-left-color:#FF8000;"><span class="pos">7</span><span class="std-driver">Oscar Piastri</span><span class="std-team">McLaren</span><span class="std-pts">104</span><span class="std-gap">−138</span></div>
+          <div class="std-row" style="border-left-color:#1E5BC6;"><span class="pos">8</span><span class="std-driver">Isack Hadjar</span><span class="std-team">Red Bull</span><span class="std-pts">68</span><span class="std-gap">−174</span></div>
+          <div class="std-row" style="border-left-color:#6C98FF;"><span class="pos">9</span><span class="std-driver">Liam Lawson</span><span class="std-team">Racing Bulls</span><span class="std-pts">49</span><span class="std-gap">−193</span></div>
+          <div class="std-row" style="border-left-color:#2173B8;"><span class="pos">10</span><span class="std-driver">Pierre Gasly</span><span class="std-team">Alpine</span><span class="std-pts">44</span><span class="std-gap">−198</span></div>
+          <div class="std-row" style="border-left-color:#6C98FF;"><span class="pos">11</span><span class="std-driver">Arvid Lindblad</span><span class="std-team">Racing Bulls</span><span class="std-pts">23</span><span class="std-gap">−219</span></div>
+          <div class="std-row" style="border-left-color:#2173B8;"><span class="pos">12</span><span class="std-driver">Franco Colapinto</span><span class="std-team">Alpine</span><span class="std-pts">19</span><span class="std-gap">−223</span></div>
+          <div class="std-row" style="border-left-color:#B6BABD;"><span class="pos">13</span><span class="std-driver">Oliver Bearman</span><span class="std-team">Haas</span><span class="std-pts">18</span><span class="std-gap">−224</span></div>
+          <div class="std-row" style="border-left-color:#BB0A30;"><span class="pos">14</span><span class="std-driver">Gabriel Bortoleto</span><span class="std-team">Audi</span><span class="std-pts">10</span><span class="std-gap">−232</span></div>
+          <div class="std-row" style="border-left-color:#BB0A30;"><span class="pos">15</span><span class="std-driver">Nico Hülkenberg</span><span class="std-team">Audi</span><span class="std-pts">6</span><span class="std-gap">−236</span></div>
+          <div class="std-row" style="border-left-color:#64C4FF;"><span class="pos">16</span><span class="std-driver">Carlos Sainz</span><span class="std-team">Williams</span><span class="std-pts">6</span><span class="std-gap">−236</span></div>
+          <div class="std-row" style="border-left-color:#64C4FF;"><span class="pos">17</span><span class="std-driver">Alexander Albon</span><span class="std-team">Williams</span><span class="std-pts">5</span><span class="std-gap">−237</span></div>
+          <div class="std-row" style="border-left-color:#B6BABD;"><span class="pos">18</span><span class="std-driver">Esteban Ocon</span><span class="std-team">Haas</span><span class="std-pts">3</span><span class="std-gap">−239</span></div>
+          <div class="std-row" style="border-left-color:#229971;"><span class="pos">19</span><span class="std-driver">Fernando Alonso</span><span class="std-team">Aston Martin</span><span class="std-pts">3</span><span class="std-gap">−239</span></div>
+          <div class="std-row" style="border-left-color:transparent;"><span class="pos">20</span><span class="std-driver">Yuki Tsunoda</span><span class="std-team">—</span><span class="std-pts">0</span><span class="std-gap">−242</span></div>
+          <div class="std-row" style="border-left-color:#229971;"><span class="pos">21</span><span class="std-driver">Lance Stroll</span><span class="std-team">Aston Martin</span><span class="std-pts">0</span><span class="std-gap">−242</span></div>
+          <div class="std-row" style="border-left-color:#C9A227;"><span class="pos">22</span><span class="std-driver">Valtteri Bottas</span><span class="std-team">Cadillac</span><span class="std-pts">0</span><span class="std-gap">−242</span></div>
+          <div class="std-row" style="border-left-color:#C9A227;"><span class="pos">23</span><span class="std-driver">Sergio Pérez</span><span class="std-team">Cadillac</span><span class="std-pts">0</span><span class="std-gap">−242</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="subhead-row"><h3>Construtores</h3><span class="tag">11 equipes</span></div>
+        <div class="std-table">
+          <div class="std-head"><span>POS</span><span>EQUIPE</span><span>MOTOR</span><span style="text-align:right;">PTS</span><span style="text-align:right;">GAP</span></div>
+          <div class="std-row leader" style="border-left-color:#00D7B6;"><span class="pos">1</span><span class="std-driver">Mercedes</span><span class="std-team">Mercedes</span><span class="std-pts">425</span><span class="std-gap">—</span></div>
+          <div class="std-row" style="border-left-color:#E8002D;"><span class="pos">2</span><span class="std-driver">Ferrari</span><span class="std-team">Ferrari</span><span class="std-pts">338</span><span class="std-gap">−87</span></div>
+          <div class="std-row" style="border-left-color:#FF8000;"><span class="pos">3</span><span class="std-driver">McLaren</span><span class="std-team">Mercedes</span><span class="std-pts">263</span><span class="std-gap">−162</span></div>
+          <div class="std-row" style="border-left-color:#1E5BC6;"><span class="pos">4</span><span class="std-driver">Red Bull</span><span class="std-team">Red Bull Ford</span><span class="std-pts">186</span><span class="std-gap">−239</span></div>
+          <div class="std-row" style="border-left-color:#6C98FF;"><span class="pos">5</span><span class="std-driver">Racing Bulls</span><span class="std-team">Red Bull Ford</span><span class="std-pts">66</span><span class="std-gap">−359</span></div>
+          <div class="std-row" style="border-left-color:#2173B8;"><span class="pos">6</span><span class="std-driver">Alpine</span><span class="std-team">Mercedes</span><span class="std-pts">63</span><span class="std-gap">−362</span></div>
+          <div class="std-row" style="border-left-color:#B6BABD;"><span class="pos">7</span><span class="std-driver">Haas</span><span class="std-team">Ferrari</span><span class="std-pts">21</span><span class="std-gap">−404</span></div>
+          <div class="std-row" style="border-left-color:#BB0A30;"><span class="pos">8</span><span class="std-driver">Audi</span><span class="std-team">Audi</span><span class="std-pts">16</span><span class="std-gap">−409</span></div>
+          <div class="std-row" style="border-left-color:#64C4FF;"><span class="pos">9</span><span class="std-driver">Williams</span><span class="std-team">Mercedes</span><span class="std-pts">11</span><span class="std-gap">−414</span></div>
+          <div class="std-row" style="border-left-color:#229971;"><span class="pos">10</span><span class="std-driver">Aston Martin</span><span class="std-team">Honda</span><span class="std-pts">3</span><span class="std-gap">−422</span></div>
+          <div class="std-row" style="border-left-color:#C9A227;"><span class="pos">11</span><span class="std-driver">Cadillac</span><span class="std-team">Ferrari</span><span class="std-pts">0</span><span class="std-gap">−425</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>PADDOCK — site não-oficial feito por fã. Não afiliado à Formula 1 ou FIA.</span>
+    <span>Clima: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · Dados de corrida atualizados em 25/08/2026</span>
+  </div>
+</footer>
+
+<script>
+// ---------- Countdown to next session ----------
+const strip = document.querySelectorAll('#sessionStrip .s');
+const sessions = Array.from(strip).map(el => ({el, dt: new Date(el.dataset.dt)}));
+
+function tick(){
+  const now = new Date();
+  let next = sessions.find(s => s.dt > now);
+  sessions.forEach(s => s.el.classList.remove('next'));
+  if(!next){
+    document.getElementById('countdown').innerHTML = '<div class="cnum" style="font-size:20px;">Fim de semana encerrado</div>';
+    return;
+  }
+  next.el.classList.add('next');
+  const diff = next.dt - now;
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('countdown').innerHTML = `
+    <div class="cnum">${String(d).padStart(2,'0')}<small>dias</small></div>
+    <div class="cnum">${String(h).padStart(2,'0')}<small>horas</small></div>
+    <div class="cnum">${String(m).padStart(2,'0')}<small>min</small></div>
+    <div class="cnum">${String(s).padStart(2,'0')}<small>seg</small></div>
+  `;
+}
+tick();
+setInterval(tick, 1000);
+
+// ---------- Live weather via Open-Meteo (no key needed) ----------
+const WMO = {
+  0:['☀️','Céu limpo'], 1:['🌤️','Poucas nuvens'], 2:['⛅','Parcialmente nublado'], 3:['☁️','Nublado'],
+  45:['🌫️','Neblina'], 48:['🌫️','Neblina densa'],
+  51:['🌦️','Garoa fraca'], 53:['🌦️','Garoa'], 55:['🌧️','Garoa forte'],
+  61:['🌧️','Chuva fraca'], 63:['🌧️','Chuva'], 65:['🌧️','Chuva forte'],
+  71:['🌨️','Neve fraca'], 73:['🌨️','Neve'], 75:['❄️','Neve forte'],
+  80:['🌦️','Pancadas fracas'], 81:['🌧️','Pancadas de chuva'], 82:['⛈️','Pancadas fortes'],
+  95:['⛈️','Trovoadas'], 96:['⛈️','Trovoadas com granizo'], 99:['⛈️','Trovoadas fortes']
+};
+function describe(code){ return WMO[code] || ['🌡️','—']; }
+
+const days = [
+  {label:'Sexta', date:'04 set', iso:'2026-09-04'},
+  {label:'Sábado', date:'05 set', iso:'2026-09-05'},
+  {label:'Domingo', date:'06 set', iso:'2026-09-06'}
+];
+
+async function loadWeather(){
+  const grid = document.getElementById('weatherGrid');
+  const note = document.getElementById('weatherNote');
+  try{
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=45.6156&longitude=9.2811'
+      + '&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,windspeed_10m_max'
+      + '&timezone=Europe%2FRome&start_date=2026-09-04&end_date=2026-09-06';
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('bad response');
+    const data = await res.json();
+
+    grid.innerHTML = days.map((d,i) => {
+      const code = data.daily.weathercode[i];
+      const [icon, desc] = describe(code);
+      const hi = Math.round(data.daily.temperature_2m_max[i]);
+      const lo = Math.round(data.daily.temperature_2m_min[i]);
+      const rain = data.daily.precipitation_probability_max[i];
+      const wind = Math.round(data.daily.windspeed_10m_max[i]);
+      return `
+        <div class="wcard">
+          <div class="wday">${d.label}</div>
+          <div class="wdate">${d.date}</div>
+          <div class="wicon">${icon}</div>
+          <div class="wtemp">${hi}° <span class="lo">/ ${lo}°</span></div>
+          <div class="wdesc">${desc}</div>
+          <div class="wrow"><span>CHUVA</span><span>${rain}%</span></div>
+          <div class="wrow"><span>VENTO</span><span>${wind} km/h</span></div>
+        </div>`;
+    }).join('');
+    note.textContent = 'Previsão ao vivo para Monza, Itália — atualizada a cada carregamento da página.';
+  }catch(err){
+    note.textContent = 'Não foi possível carregar a previsão ao vivo agora. Tente recarregar a página mais tarde.';
+    grid.querySelectorAll('.wcard').forEach(c => c.classList.remove('skeleton'));
+  }
+}
+loadWeather();
+</script>
+
+</body>
+</html>
